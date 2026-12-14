@@ -1,138 +1,149 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
+
 <head>
-  <meta charset="UTF-8">
-  <title>My Custom Quran Preview</title>
-  <style>
-    @font-face {
-      font-family: 'IndopakNastaleeq';
-      src: url('./fonts/indopak-nastaleeq.woff2') format('woff2'),
-           url('./fonts/indopak-nastaleeq.ttf') format('truetype');
-    }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f4f6f8;
-      color: #1a202c;
-      margin: 0;
-      padding: 20px;
-    }
-    .container {
-      max-width: 850px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 15px;
-      border-bottom: 2px solid #edf2f7;
-    }
-    select {
-      padding: 10px;
-      font-size: 16px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e0;
-    }
-    .ayah-card {
-      padding: 18px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .arabic {
-      font-family: 'IndopakNastaleeq', serif;
-      font-size: 32px;
-      line-height: 2.2;
-      color: #0b4f32;
-      margin-bottom: 10px;
-    }
-    .urdu {
-      font-size: 19px;
-      line-height: 1.8;
-      color: #2d3748;
-      margin-bottom: 10px;
-    }
-    audio {
-      height: 32px;
-      width: 260px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>My Custom Quran Preview</title>
+    <style>
+        @font-face {
+            font-family: 'IndopakNastaleeq';
+            src: url('./fonts/indopak-nastaleeq.woff2') format('woff2'),
+                url('./fonts/indopak-nastaleeq.ttf') format('truetype');
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f4f6f8;
+            color: #1a202c;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e0;
+        }
+
+        .ayah-card {
+            padding: 18px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .arabic {
+            font-family: 'IndopakNastaleeq', serif;
+            font-size: 32px;
+            line-height: 2.2;
+            color: #0b4f32;
+            margin-bottom: 10px;
+        }
+
+        .urdu {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        audio {
+            height: 32px;
+            width: 260px;
+        }
+    </style>
 </head>
+
 <body>
-  <div class="container">
-    <h2>📖 کسٹم قرآن ڈیٹا ویو (Live Preview)</h2>
-    <div class="controls">
-      <select id="surahSelect"></select>
-      <select id="scriptSelect">
-        <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
-        <option value="./Arabic/quran-uthmani.json">رسم عثمانی</option>
-        <option value="./Arabic/quran-simple.json">عربی سادہ</option>
-      </select>
-      <select id="transSelect">
-        <option value="./Translations/ur-kanzuliman.json">کنزالایمان</option>
-        <option value="./Translations/ur-qadri.json">عرفان القرآن</option>
-      </select>
+    <div class="container">
+        <h2>📖 Al-Quran </h2>
+        <div class="controls">
+            <select id="surahSelect"></select>
+            <select id="scriptSelect">
+                <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
+                <option value="./Arabic/quran-uthmani.json">رسم عثمانی</option>
+                <option value="./Arabic/quran-simple.json">عربی سادہ</option>
+            </select>
+            <select id="transSelect">
+                <option value="./Translations/ur-kanzuliman.json">کنزالایمان</option>
+                <option value="./Translations/ur-qadri.json">عرفان القرآن</option>
+            </select>
+        </div>
+        <div id="quranContent">لوڈ ہو رہا ہے...</div>
     </div>
-    <div id="quranContent">لوڈ ہو رہا ہے...</div>
-  </div>
 
-  <script>
-    let arabicData = [], transData = [], audioData = [];
+    <script>
+        let arabicData = [], transData = [], audioData = [];
 
-    async function init() {
-      const [metaRes, audioRes] = await Promise.all([
-        fetch('./meta/quran-meta.json').then(r => r.json()),
-        fetch('./Audio/ar-alafasy.json').then(r => r.json())
-      ]);
-      audioData = audioRes;
+        async function init() {
+            const [metaRes, audioRes] = await Promise.all([
+                fetch('./meta/quran-meta.json').then(r => r.json()),
+                fetch('./Audio/ar-alafasy.json').then(r => r.json())
+            ]);
+            audioData = audioRes;
 
-      const surahSelect = document.getElementById('surahSelect');
-      metaRes.surahs.references.forEach((s, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `${s.number}. ${s.name} (${s.englishName})`;
-        surahSelect.appendChild(opt);
-      });
+            const surahSelect = document.getElementById('surahSelect');
+            metaRes.surahs.references.forEach((s, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `${s.number}. ${s.name} (${s.englishName})`;
+                surahSelect.appendChild(opt);
+            });
 
-      surahSelect.onchange = renderSurah;
-      document.getElementById('scriptSelect').onchange = loadFiles;
-      document.getElementById('transSelect').onchange = loadFiles;
+            surahSelect.onchange = renderSurah;
+            document.getElementById('scriptSelect').onchange = loadFiles;
+            document.getElementById('transSelect').onchange = loadFiles;
 
-      await loadFiles();
-    }
+            await loadFiles();
+        }
 
-    async function loadFiles() {
-      const scriptUrl = document.getElementById('scriptSelect').value;
-      const transUrl = document.getElementById('transSelect').value;
-      [arabicData, transData] = await Promise.all([
-        fetch(scriptUrl).then(r => r.json()),
-        fetch(transUrl).then(r => r.json())
-      ]);
-      renderSurah();
-    }
+        async function loadFiles() {
+            const scriptUrl = document.getElementById('scriptSelect').value;
+            const transUrl = document.getElementById('transSelect').value;
+            [arabicData, transData] = await Promise.all([
+                fetch(scriptUrl).then(r => r.json()),
+                fetch(transUrl).then(r => r.json())
+            ]);
+            renderSurah();
+        }
 
-    function renderSurah() {
-      const idx = document.getElementById('surahSelect').value;
-      const container = document.getElementById('quranContent');
-      container.innerHTML = '';
+        function renderSurah() {
+            const idx = document.getElementById('surahSelect').value;
+            const container = document.getElementById('quranContent');
+            container.innerHTML = '';
 
-      const ayahs = arabicData[idx].ayahs;
-      ayahs.forEach((ayah, i) => {
-        const div = document.createElement('div');
-        div.className = 'ayah-card';
-        div.innerHTML = `
+            const ayahs = arabicData[idx].ayahs;
+            ayahs.forEach((ayah, i) => {
+                const div = document.createElement('div');
+                div.className = 'ayah-card';
+                div.innerHTML = `
           <div class="arabic">${ayah.text}</div>
           <div class="urdu">${transData[idx].ayahs[i]?.text || ''}</div>
           <audio controls preload="none" src="${audioData[idx].ayahs[i]?.audio || ''}"></audio>
         `;
-        container.appendChild(div);
-      });
-    }
+                container.appendChild(div);
+            });
+        }
 
-    init();
-  </script>
+        init();
+    </script>
 </body>
+
 </html>
