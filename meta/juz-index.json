@@ -1,0 +1,362 @@
+[
+  {
+    "juz_number": 1,
+    "name": "الم",
+    "start": {
+      "surah": 1,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 2,
+      "before_ayah": 142
+    }
+  },
+  {
+    "juz_number": 2,
+    "name": "سیقول",
+    "start": {
+      "surah": 2,
+      "ayah": 142
+    },
+    "end": {
+      "before_surah": 2,
+      "before_ayah": 253
+    }
+  },
+  {
+    "juz_number": 3,
+    "name": "تلک الرسل",
+    "start": {
+      "surah": 2,
+      "ayah": 253
+    },
+    "end": {
+      "before_surah": 3,
+      "before_ayah": 93
+    }
+  },
+  {
+    "juz_number": 4,
+    "name": "لن تنالوا",
+    "start": {
+      "surah": 3,
+      "ayah": 93
+    },
+    "end": {
+      "before_surah": 4,
+      "before_ayah": 24
+    }
+  },
+  {
+    "juz_number": 5,
+    "name": "والمحصنت",
+    "start": {
+      "surah": 4,
+      "ayah": 24
+    },
+    "end": {
+      "before_surah": 4,
+      "before_ayah": 148
+    }
+  },
+  {
+    "juz_number": 6,
+    "name": "لا یحب اللہ",
+    "start": {
+      "surah": 4,
+      "ayah": 148
+    },
+    "end": {
+      "before_surah": 5,
+      "before_ayah": 82
+    }
+  },
+  {
+    "juz_number": 7,
+    "name": "واذا سمعوا",
+    "start": {
+      "surah": 5,
+      "ayah": 82
+    },
+    "end": {
+      "before_surah": 6,
+      "before_ayah": 111
+    }
+  },
+  {
+    "juz_number": 8,
+    "name": "ولو اننا",
+    "start": {
+      "surah": 6,
+      "ayah": 111
+    },
+    "end": {
+      "before_surah": 7,
+      "before_ayah": 88
+    }
+  },
+  {
+    "juz_number": 9,
+    "name": "قال الملا",
+    "start": {
+      "surah": 7,
+      "ayah": 88
+    },
+    "end": {
+      "before_surah": 8,
+      "before_ayah": 41
+    }
+  },
+  {
+    "juz_number": 10,
+    "name": "واعلموا",
+    "start": {
+      "surah": 8,
+      "ayah": 41
+    },
+    "end": {
+      "before_surah": 9,
+      "before_ayah": 93
+    }
+  },
+  {
+    "juz_number": 11,
+    "name": "یعتذرون",
+    "start": {
+      "surah": 9,
+      "ayah": 93
+    },
+    "end": {
+      "before_surah": 11,
+      "before_ayah": 6
+    }
+  },
+  {
+    "juz_number": 12,
+    "name": "وما من دابۃ",
+    "start": {
+      "surah": 11,
+      "ayah": 6
+    },
+    "end": {
+      "before_surah": 12,
+      "before_ayah": 53
+    }
+  },
+  {
+    "juz_number": 13,
+    "name": "وما ابری",
+    "start": {
+      "surah": 12,
+      "ayah": 53
+    },
+    "end": {
+      "before_surah": 15,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 14,
+    "name": "ربما",
+    "start": {
+      "surah": 15,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 17,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 15,
+    "name": "سبحن الذی",
+    "start": {
+      "surah": 17,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 18,
+      "before_ayah": 75
+    }
+  },
+  {
+    "juz_number": 16,
+    "name": "قال الم",
+    "start": {
+      "surah": 18,
+      "ayah": 75
+    },
+    "end": {
+      "before_surah": 21,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 17,
+    "name": "اقترب للناس",
+    "start": {
+      "surah": 21,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 23,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 18,
+    "name": "قد افلح",
+    "start": {
+      "surah": 23,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 25,
+      "before_ayah": 21
+    }
+  },
+  {
+    "juz_number": 19,
+    "name": "وقال الذین",
+    "start": {
+      "surah": 25,
+      "ayah": 21
+    },
+    "end": {
+      "before_surah": 27,
+      "before_ayah": 56
+    }
+  },
+  {
+    "juz_number": 20,
+    "name": "امن خلق",
+    "start": {
+      "surah": 27,
+      "ayah": 56
+    },
+    "end": {
+      "before_surah": 29,
+      "before_ayah": 46
+    }
+  },
+  {
+    "juz_number": 21,
+    "name": "اتل ما اوحی",
+    "start": {
+      "surah": 29,
+      "ayah": 46
+    },
+    "end": {
+      "before_surah": 33,
+      "before_ayah": 31
+    }
+  },
+  {
+    "juz_number": 22,
+    "name": "ومن یقنت",
+    "start": {
+      "surah": 33,
+      "ayah": 31
+    },
+    "end": {
+      "before_surah": 36,
+      "before_ayah": 28
+    }
+  },
+  {
+    "juz_number": 23,
+    "name": "ومالی",
+    "start": {
+      "surah": 36,
+      "ayah": 28
+    },
+    "end": {
+      "before_surah": 39,
+      "before_ayah": 32
+    }
+  },
+  {
+    "juz_number": 24,
+    "name": "فمن اظلم",
+    "start": {
+      "surah": 39,
+      "ayah": 32
+    },
+    "end": {
+      "before_surah": 41,
+      "before_ayah": 47
+    }
+  },
+  {
+    "juz_number": 25,
+    "name": "الیہ یرد",
+    "start": {
+      "surah": 41,
+      "ayah": 47
+    },
+    "end": {
+      "before_surah": 46,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 26,
+    "name": "حم",
+    "start": {
+      "surah": 46,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 51,
+      "before_ayah": 31
+    }
+  },
+  {
+    "juz_number": 27,
+    "name": "قال فما خطبکم",
+    "start": {
+      "surah": 51,
+      "ayah": 31
+    },
+    "end": {
+      "before_surah": 58,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 28,
+    "name": "قد سمع اللہ",
+    "start": {
+      "surah": 58,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 67,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 29,
+    "name": "تبرک الذی",
+    "start": {
+      "surah": 67,
+      "ayah": 1
+    },
+    "end": {
+      "before_surah": 78,
+      "before_ayah": 1
+    }
+  },
+  {
+    "juz_number": 30,
+    "name": "عم یتساءلون",
+    "start": {
+      "surah": 78,
+      "ayah": 1
+    },
+    "end": {
+      "surah": 114,
+      "ayah": 6
+    }
+  }
+]

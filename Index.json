@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "meta": "meta/quran-meta.json",
   "fonts": {
     "indopak-nastaleeq": {
@@ -38,6 +38,12 @@
       "name": "عرفان القرآن",
       "lang": "ur",
       "file": "translations/ur-qadri.json"
+    },
+    {
+      "id": "en-ahmedraza",
+      "name": "Kanzul Iman (English - Shah Faridul Haque)",
+      "lang": "en",
+      "file": "Translations/en-ahmedraza.json"
     }
   ],
   "audio": [
@@ -45,6 +51,15 @@
       "id": "ar-alafasy",
       "name": "مشارى راشد العفاسی",
       "file": "audio/ar-alafasy.json"
+    }
+  ],
+  "juz_index": "meta/juz-index.json",
+  "tafsirs": [
+    {
+      "id": "ur-tafsir-ibn-kathir",
+      "name": "تفسیر ابن کثیر (اردو)",
+      "lang": "ur",
+      "folder": "Tafsirs/ibn-kathir"
     }
   ]
 }
