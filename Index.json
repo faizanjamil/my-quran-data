@@ -1,0 +1,50 @@
+{
+  "version": "1.1",
+  "meta": "meta/quran-meta.json",
+  "fonts": {
+    "indopak-nastaleeq": {
+      "family": "IndopakNastaleeq",
+      "ttf": "fonts/indopak-nastaleeq.ttf",
+      "woff2": "fonts/indopak-nastaleeq.woff2"
+    }
+  },
+  "arabic": [
+    {
+      "id": "indopak-nastaleeq",
+      "name": "انڈو پاک نستعلیق",
+      "font": "IndopakNastaleeq",
+      "file": "arabic/quran-indopak-nastaleeq.json"
+    },
+    {
+      "id": "quran-uthmani",
+      "name": "رسم عثمانی",
+      "file": "arabic/quran-uthmani.json"
+    },
+    {
+      "id": "quran-simple",
+      "name": "عربی سادہ متن",
+      "file": "arabic/quran-simple.json"
+    }
+  ],
+  "translations": [
+    {
+      "id": "ur-kanzuliman",
+      "name": "کنزالایمان",
+      "lang": "ur",
+      "file": "translations/ur-kanzuliman.json"
+    },
+    {
+      "id": "ur-qadri",
+      "name": "عرفان القرآن",
+      "lang": "ur",
+      "file": "translations/ur-qadri.json"
+    }
+  ],
+  "audio": [
+    {
+      "id": "ar-alafasy",
+      "name": "مشارى راشد العفاسی",
+      "file": "audio/ar-alafasy.json"
+    }
+  ]
+}
