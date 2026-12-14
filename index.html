@@ -20,7 +20,7 @@
         }
 
         .container {
-            max-width: 850px;
+            max-width: 900px;
             margin: auto;
             background: white;
             padding: 25px;
@@ -37,44 +37,83 @@
             border-bottom: 2px solid #edf2f7;
         }
 
-        select {
-            padding: 10px;
-            font-size: 16px;
+        select,
+        button {
+            padding: 10px 14px;
+            font-size: 15px;
             border-radius: 8px;
             border: 1px solid #cbd5e0;
+            background: white;
+            cursor: pointer;
         }
 
         .ayah-card {
-            padding: 18px 0;
+            padding: 20px 0;
             border-bottom: 1px solid #e2e8f0;
         }
 
         .arabic {
             font-family: 'IndopakNastaleeq', serif;
             font-size: 32px;
-            line-height: 2.2;
+            line-height: 2.3;
             color: #0b4f32;
             margin-bottom: 10px;
         }
 
-        .urdu {
+        .trans {
             font-size: 19px;
             line-height: 1.8;
             color: #2d3748;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .en-text {
+            direction: ltr;
+            text-align: left;
+            font-size: 17px;
+            color: #4a5568;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         audio {
-            height: 32px;
+            height: 34px;
             width: 260px;
+        }
+
+        .tafsir-btn {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border-color: #bee3f8;
+            font-weight: bold;
+        }
+
+        .tafsir-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fffaf0;
+            border-right: 4px solid #dd6b20;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #2d3748;
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h2>📖 Al-Quran </h2>
+        <h2>📖 کسٹم قرآن ڈیٹا ویو (مکمل فیچرز)</h2>
         <div class="controls">
+            <select id="juzSelect">
+                <option value="">تمام پارے (30 Juz)</option>
+            </select>
             <select id="surahSelect"></select>
             <select id="scriptSelect">
                 <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
@@ -82,22 +121,32 @@
                 <option value="./Arabic/quran-simple.json">عربی سادہ</option>
             </select>
             <select id="transSelect">
-                <option value="./Translations/ur-kanzuliman.json">کنزالایمان</option>
-                <option value="./Translations/ur-qadri.json">عرفان القرآن</option>
+                <option value="./Translations/ur-kanzuliman.json">کنزالایمان (اردو)</option>
+                <option value="./Translations/ur-qadri.json">عرفان القرآن (اردو)</option>
+                <option value="./Translations/en-ahmedraza.json">Kanzul Iman (English)</option>
             </select>
         </div>
         <div id="quranContent">لوڈ ہو رہا ہے...</div>
     </div>
 
     <script>
-        let arabicData = [], transData = [], audioData = [];
+        let arabicData = [], transData = [], audioData = [], tafsirData = [];
 
         async function init() {
-            const [metaRes, audioRes] = await Promise.all([
+            const [metaRes, audioRes, juzRes] = await Promise.all([
                 fetch('./meta/quran-meta.json').then(r => r.json()),
-                fetch('./Audio/ar-alafasy.json').then(r => r.json())
+                fetch('./Audio/ar-alafasy.json').then(r => r.json()),
+                fetch('./meta/juz-index.json').then(r => r.json())
             ]);
             audioData = audioRes;
+
+            const juzSelect = document.getElementById('juzSelect');
+            juzRes.forEach(j => {
+                const opt = document.createElement('option');
+                opt.value = j.start.surah - 1;
+                opt.textContent = `پارہ ${j.juz_number}: ${j.name}`;
+                juzSelect.appendChild(opt);
+            });
 
             const surahSelect = document.getElementById('surahSelect');
             metaRes.surahs.references.forEach((s, idx) => {
@@ -107,6 +156,12 @@
                 surahSelect.appendChild(opt);
             });
 
+            juzSelect.onchange = () => {
+                if (juzSelect.value !== "") {
+                    surahSelect.value = juzSelect.value;
+                    renderSurah();
+                }
+            };
             surahSelect.onchange = renderSurah;
             document.getElementById('scriptSelect').onchange = loadFiles;
             document.getElementById('transSelect').onchange = loadFiles;
@@ -124,22 +179,44 @@
             renderSurah();
         }
 
-        function renderSurah() {
-            const idx = document.getElementById('surahSelect').value;
+        async function renderSurah() {
+            const idx = parseInt(document.getElementById('surahSelect').value);
+            const surahNum = idx + 1;
+            const isEnglish = document.getElementById('transSelect').value.includes('en-');
             const container = document.getElementById('quranContent');
-            container.innerHTML = '';
+            container.innerHTML = 'لوڈ ہو رہا ہے...';
 
+            // متعلقہ سورت کی تفسیر ابن کثیر لوڈ کریں
+            try {
+                tafsirData = await fetch(`./Tafsirs/ibn-kathir/${surahNum}.json`).then(r => r.json());
+            } catch (e) {
+                tafsirData = [];
+            }
+
+            container.innerHTML = '';
             const ayahs = arabicData[idx].ayahs;
+
             ayahs.forEach((ayah, i) => {
+                const verseKey = `${surahNum}:${i + 1}`;
+                const tafsirItem = tafsirData.find(t => t.verse_key === verseKey);
                 const div = document.createElement('div');
                 div.className = 'ayah-card';
                 div.innerHTML = `
           <div class="arabic">${ayah.text}</div>
-          <div class="urdu">${transData[idx].ayahs[i]?.text || ''}</div>
-          <audio controls preload="none" src="${audioData[idx].ayahs[i]?.audio || ''}"></audio>
+          <div class="trans ${isEnglish ? 'en-text' : ''}">${transData[idx].ayahs[i]?.text || ''}</div>
+          <div class="actions">
+            <audio controls preload="none" src="${audioData[idx].ayahs[i]?.audio || ''}"></audio>
+            ${tafsirItem ? `<button class="tafsir-btn" onclick="toggleTafsir('taf-${i}')">📖 تفسیر ابن کثیر</button>` : ''}
+          </div>
+          ${tafsirItem ? `<div id="taf-${i}" class="tafsir-box">${tafsirItem.text}</div>` : ''}
         `;
                 container.appendChild(div);
             });
+        }
+
+        function toggleTafsir(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'block' ? 'none' : 'block';
         }
 
         init();
