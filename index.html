@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>My Custom Quran Preview</title>
+    <title>My Custom Quran & Qaida Preview</title>
     <style>
         @font-face {
             font-family: 'IndopakNastaleeq';
@@ -26,6 +26,30 @@
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: #edf2f7;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: #0b4f32;
+            color: white;
         }
 
         .controls {
@@ -104,35 +128,101 @@
             line-height: 1.9;
             color: #2d3748;
         }
+
+        .qaida-viewer {
+            text-align: center;
+        }
+
+        .qaida-img {
+            max-width: 100%;
+            max-height: 75vh;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 15px 0;
+        }
+
+        .nav-btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .nav-btns button {
+            background: #0b4f32;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+        }
+
+        .nav-btns button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h2>📖 کسٹم قرآن ڈیٹا ویو (مکمل فیچرز)</h2>
-        <div class="controls">
-            <select id="juzSelect">
-                <option value="">تمام پارے (30 Juz)</option>
-            </select>
-            <select id="surahSelect"></select>
-            <select id="scriptSelect">
-                <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
-                <option value="./Arabic/quran-uthmani.json">رسم عثمانی</option>
-                <option value="./Arabic/quran-simple.json">عربی سادہ</option>
-            </select>
-            <select id="transSelect">
-                <option value="./Translations/ur-kanzuliman.json">کنزالایمان (اردو)</option>
-                <option value="./Translations/ur-qadri.json">عرفان القرآن (اردو)</option>
-                <option value="./Translations/en-ahmedraza.json">Kanzul Iman (English)</option>
-            </select>
+        <div class="tabs">
+            <button id="tabQuran" class="tab-btn active" onclick="switchTab('quran')">📖 قرآنِ پاک</button>
+            <button id="tabQaida" class="tab-btn" onclick="switchTab('qaida')">📚 قرآنی قاعدہ (50 صفحات)</button>
         </div>
-        <div id="quranContent">لوڈ ہو رہا ہے...</div>
+
+        <!-- قرآن سیکشن -->
+        <div id="quranSection">
+            <div class="controls">
+                <select id="juzSelect">
+                    <option value="">تمام پارے (30 Juz)</option>
+                </select>
+                <select id="surahSelect"></select>
+                <select id="scriptSelect">
+                    <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
+                    <option value="./Arabic/quran-uthmani.json">رسم عثمانی</option>
+                    <option value="./Arabic/quran-simple.json">عربی سادہ</option>
+                </select>
+                <select id="transSelect">
+                    <option value="./Translations/ur-kanzuliman.json">کنزالایمان (اردو)</option>
+                    <option value="./Translations/ur-qadri.json">عرفان القرآن (اردو)</option>
+                    <option value="./Translations/en-ahmedraza.json">Kanzul Iman (English)</option>
+                </select>
+            </div>
+            <div id="quranContent">لوڈ ہو رہا ہے...</div>
+        </div>
+
+        <!-- قرآنی قاعدہ سیکشن -->
+        <div id="qaidaSection" style="display: none;">
+            <div class="controls">
+                <select id="lessonSelect"></select>
+                <select id="pageSelect"></select>
+            </div>
+            <div class="qaida-viewer">
+                <div class="nav-btns">
+                    <button id="prevPageBtn" onclick="changeQaidaPage(-1)">⬅ پچھلا صفحہ</button>
+                    <span id="pageIndicator" style="font-weight: bold; font-size: 16px;">صفحہ 1 / 50</span>
+                    <button id="nextPageBtn" onclick="changeQaidaPage(1)">اگلا صفحہ ➡</button>
+                </div>
+                <img id="qaidaImage" class="qaida-img" src="" alt="Qurani Qaida Page">
+            </div>
+        </div>
     </div>
 
     <script>
         let arabicData = [], transData = [], audioData = [], tafsirData = [];
+        let qaidaData = null, currentQaidaPage = 1;
 
-        async function init() {
+        function switchTab(tab) {
+            document.getElementById('quranSection').style.display = tab === 'quran' ? 'block' : 'none';
+            document.getElementById('qaidaSection').style.display = tab === 'qaida' ? 'block' : 'none';
+            document.getElementById('tabQuran').classList.toggle('active', tab === 'quran');
+            document.getElementById('tabQaida').classList.toggle('active', tab === 'qaida');
+            if (tab === 'qaida' && !qaidaData) initQaida();
+        }
+
+        async function initQuran() {
             const [metaRes, audioRes, juzRes] = await Promise.all([
                 fetch('./meta/quran-meta.json').then(r => r.json()),
                 fetch('./Audio/ar-alafasy.json').then(r => r.json()),
@@ -163,13 +253,13 @@
                 }
             };
             surahSelect.onchange = renderSurah;
-            document.getElementById('scriptSelect').onchange = loadFiles;
-            document.getElementById('transSelect').onchange = loadFiles;
+            document.getElementById('scriptSelect').onchange = loadQuranFiles;
+            document.getElementById('transSelect').onchange = loadQuranFiles;
 
-            await loadFiles();
+            await loadQuranFiles();
         }
 
-        async function loadFiles() {
+        async function loadQuranFiles() {
             const scriptUrl = document.getElementById('scriptSelect').value;
             const transUrl = document.getElementById('transSelect').value;
             [arabicData, transData] = await Promise.all([
@@ -186,7 +276,6 @@
             const container = document.getElementById('quranContent');
             container.innerHTML = 'لوڈ ہو رہا ہے...';
 
-            // متعلقہ سورت کی تفسیر ابن کثیر لوڈ کریں
             try {
                 tafsirData = await fetch(`./Tafsirs/ibn-kathir/${surahNum}.json`).then(r => r.json());
             } catch (e) {
@@ -219,8 +308,30 @@
             el.style.display = el.style.display === 'block' ? 'none' : 'block';
         }
 
-        init();
-    </script>
-</body>
+        async function initQaida() {
+            qaidaData = await fetch('./quraniqaida/qaida.json').then(r => r.json());
+            const lessonSelect = document.getElementById('lessonSelect');
+            qaidaData.lessons.forEach(l => {
+                const opt = document.createElement('option');
+                opt.value = l.start_page;
+                opt.textContent = `${l.name} (صفحہ ${l.start_page})`;
+                lessonSelect.appendChild(opt);
+            });
 
-</html>
+            const pageSelect = document.getElementById('pageSelect');
+            qaidaData.pages.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.page_number;
+                opt.textContent = p.title;
+                pageSelect.appendChild(opt);
+            });
+
+            lessonSelect.onchange = () => showQaidaPage(parseInt(lessonSelect.value));
+            pageSelect.onchange = () => showQaidaPage(parseInt(pageSelect.value));
+            showQaidaPage(1);
+        }
+
+        function showQaidaPage(pageNum) {
+            if (!qaidaData || pageNum < 1 || pageNum > qaidaData.total_pages) return;
+            currentQaidaPage = pageNum;
+            const pageObj = qaidaData.pages[pageNum - 1];
