@@ -1,403 +1,1069 @@
 {
-  "title": "قرآنی قاعدہ (مکمل 50 صفحات)",
-  "total_pages": 50,
+  "title": "نورانی / قرآنی قاعدہ (مکمل 17 تختیاں)",
+  "supports_custom_audio": true,
   "lessons": [
-    {
-      "id": 0,
-      "name": "سرورق و فہرست",
-      "start_page": 1
-    },
     {
       "id": 1,
       "name": "تختی نمبر 1: حروفِ مفردات",
-      "start_page": 2
+      "urdu_instruction": "اکیلے حروف کو صحیح مخرج سے ادا کریں۔ سبز حروف کو موٹا پڑھیں۔",
+      "items": [
+        {
+          "id": "1_1",
+          "arabic": "ا",
+          "urdu": "الف",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_2",
+          "arabic": "ب",
+          "urdu": "با",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_3",
+          "arabic": "ت",
+          "urdu": "تا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_4",
+          "arabic": "ث",
+          "urdu": "ثا",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_5",
+          "arabic": "ج",
+          "urdu": "جیم",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_6",
+          "arabic": "ح",
+          "urdu": "حا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_7",
+          "arabic": "خ",
+          "urdu": "خا",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_8",
+          "arabic": "د",
+          "urdu": "دال",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_9",
+          "arabic": "ذ",
+          "urdu": "ذال",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_10",
+          "arabic": "ر",
+          "urdu": "را",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_11",
+          "arabic": "ز",
+          "urdu": "زا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_12",
+          "arabic": "س",
+          "urdu": "سین",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_13",
+          "arabic": "ش",
+          "urdu": "شین",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_14",
+          "arabic": "ص",
+          "urdu": "صاد",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_15",
+          "arabic": "ض",
+          "urdu": "ضاد",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_16",
+          "arabic": "ط",
+          "urdu": "طا",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_17",
+          "arabic": "ظ",
+          "urdu": "ظا",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_18",
+          "arabic": "ع",
+          "urdu": "عین",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_19",
+          "arabic": "غ",
+          "urdu": "غین",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_20",
+          "arabic": "ف",
+          "urdu": "فا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_21",
+          "arabic": "ق",
+          "urdu": "قاف",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_22",
+          "arabic": "ک",
+          "urdu": "کاف",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_23",
+          "arabic": "ل",
+          "urdu": "لام",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_24",
+          "arabic": "م",
+          "urdu": "میم",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_25",
+          "arabic": "ن",
+          "urdu": "نون",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_26",
+          "arabic": "و",
+          "urdu": "واو",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_27",
+          "arabic": "ہ",
+          "urdu": "ہا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_28",
+          "arabic": "ء",
+          "urdu": "ہمزہ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "1_29",
+          "arabic": "ی",
+          "urdu": "یا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 2,
       "name": "تختی نمبر 2: حروفِ مرکبات",
-      "start_page": 4
+      "urdu_instruction": "جڑے ہوئے حروف کی مختلف شکلوں کو پہچانیں۔",
+      "items": [
+        {
+          "id": "2_1",
+          "arabic": "لا",
+          "urdu": "لام الف",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_2",
+          "arabic": "با",
+          "urdu": "با الف",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_3",
+          "arabic": "لح",
+          "urdu": "لام حا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_4",
+          "arabic": "بج",
+          "urdu": "با جیم",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_5",
+          "arabic": "کب",
+          "urdu": "کاف با",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_6",
+          "arabic": "نن",
+          "urdu": "نون نون",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_7",
+          "arabic": "بت",
+          "urdu": "با تا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "2_8",
+          "arabic": "تث",
+          "urdu": "تا ثا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 3,
       "name": "تختی نمبر 3: حروفِ مقطعات",
-      "start_page": 8
+      "urdu_instruction": "حروفِ مقطعات کو مد کے ساتھ کھینچ کر پڑھیں۔",
+      "items": [
+        {
+          "id": "3_1",
+          "arabic": "الٓمّٓ",
+          "urdu": "الف لام میم",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_2",
+          "arabic": "الٓمّٓصٓ",
+          "urdu": "الف لام میم صاد",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_3",
+          "arabic": "الٓرٰ",
+          "urdu": "الف لام را",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_4",
+          "arabic": "کٓہٰیٰعٓصٓ",
+          "urdu": "کاف ہا یا عین صاد",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_5",
+          "arabic": "طٰہٰ",
+          "urdu": "طا ہا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_6",
+          "arabic": "یٰسٓ",
+          "urdu": "یا سین",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_7",
+          "arabic": "صٓ",
+          "urdu": "صاد",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_8",
+          "arabic": "حٰمٓ",
+          "urdu": "حا میم",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_9",
+          "arabic": "قٓ",
+          "urdu": "قاف",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "3_10",
+          "arabic": "نٓ",
+          "urdu": "نون",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 4,
       "name": "تختی نمبر 4: حرکات",
-      "start_page": 9
+      "urdu_instruction": "زبر، زیر، پیش کو بغیر کھینچے جلدی پڑھیں۔",
+      "items": [
+        {
+          "id": "4_1",
+          "arabic": "اَ",
+          "urdu": "اَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_2",
+          "arabic": "اِ",
+          "urdu": "اِ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_3",
+          "arabic": "اُ",
+          "urdu": "اُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_4",
+          "arabic": "بَ",
+          "urdu": "بَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_5",
+          "arabic": "بِ",
+          "urdu": "بِ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_6",
+          "arabic": "بُ",
+          "urdu": "بُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_7",
+          "arabic": "تَ",
+          "urdu": "تَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_8",
+          "arabic": "تِ",
+          "urdu": "تِ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "4_9",
+          "arabic": "تُ",
+          "urdu": "تُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 5,
       "name": "تختی نمبر 5: تنوین",
-      "start_page": 12
+      "urdu_instruction": "دو زبر، دو زیر، دو پیش میں نون ساکن کی آواز واضح کریں۔",
+      "items": [
+        {
+          "id": "5_1",
+          "arabic": "اً",
+          "urdu": "اَنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "5_2",
+          "arabic": "اٍ",
+          "urdu": "اِنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "5_3",
+          "arabic": "اٌ",
+          "urdu": "اُنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "5_4",
+          "arabic": "باً",
+          "urdu": "بَنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "5_5",
+          "arabic": "بٍ",
+          "urdu": "بِنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "5_6",
+          "arabic": "بٌ",
+          "urdu": "بُنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 6,
       "name": "تختی نمبر 6: مشق حرکات و تنوین",
-      "start_page": 14
+      "urdu_instruction": "ملا کر روانی سے پڑھیں۔",
+      "items": [
+        {
+          "id": "6_1",
+          "arabic": "اَبَدًا",
+          "urdu": "اَ بَ دًا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "6_2",
+          "arabic": "اَحَدٌ",
+          "urdu": "اَ حَ دٌ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "6_3",
+          "arabic": "اَخَذَ",
+          "urdu": "اَ خَ ذَ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "6_4",
+          "arabic": "اَذِنَ",
+          "urdu": "اَ ذِ نَ",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "6_5",
+          "arabic": "اَمَرَ",
+          "urdu": "اَ مَ رَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "6_6",
+          "arabic": "اَنَا",
+          "urdu": "اَ نَا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 7,
-      "name": "تختی نمبر 7: کھڑی زبر، کھڑی زیر، الٹا پیش",
-      "start_page": 16
+      "name": "تختی نمبر 7: کھڑی حرکات",
+      "urdu_instruction": "ایک الف کے برابر کھینچ کر پڑھیں۔",
+      "items": [
+        {
+          "id": "7_1",
+          "arabic": "اٰ",
+          "urdu": "کھڑی زبر",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "7_2",
+          "arabic": "اٖ",
+          "urdu": "کھڑی زیر",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "7_3",
+          "arabic": "اٗ",
+          "urdu": "الٹا پیش",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "7_4",
+          "arabic": "بٰ",
+          "urdu": "بٰ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "7_5",
+          "arabic": "بٖ",
+          "urdu": "بٖ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "7_6",
+          "arabic": "بٗ",
+          "urdu": "بٗ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 8,
       "name": "تختی نمبر 8: حروفِ مدّہ و لین",
-      "start_page": 18
+      "urdu_instruction": "مدّہ کو کھینچ کر اور لین کو نرمی سے پڑھیں۔",
+      "items": [
+        {
+          "id": "8_1",
+          "arabic": "بَا",
+          "urdu": "الف مدّہ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "8_2",
+          "arabic": "بُوْ",
+          "urdu": "واو مدّہ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "8_3",
+          "arabic": "بِیْ",
+          "urdu": "یا مدّہ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "8_4",
+          "arabic": "بَوْ",
+          "urdu": "واو لین",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "8_5",
+          "arabic": "بَیْ",
+          "urdu": "یا لین",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 9,
-      "name": "تختی نمبر 9: مشق حرکات، کھڑی حرکات، مدّہ و لین",
-      "start_page": 21
+      "name": "تختی نمبر 9: مشق مدّہ و لین",
+      "urdu_instruction": "کھینچنے اور جلدی پڑھنے کا فرق کریں۔",
+      "items": [
+        {
+          "id": "9_1",
+          "arabic": "اٰمَنَ",
+          "urdu": "آ مَ نَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "9_2",
+          "arabic": "قَالَ",
+          "urdu": "قَا لَ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "9_3",
+          "arabic": "قِیْلَ",
+          "urdu": "قِیْ لَ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "9_4",
+          "arabic": "یَقُوْلُ",
+          "urdu": "یَ قُوْ لُ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "9_5",
+          "arabic": "خَوْفٌ",
+          "urdu": "خَوْ فٌ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "9_6",
+          "arabic": "بَیْتٌ",
+          "urdu": "بَیْ تٌ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 10,
-      "name": "تختی نمبر 10: سکون یعنی جزم",
-      "start_page": 25
+      "name": "تختی نمبر 10: سکون (جزم)",
+      "urdu_instruction": "حروفِ قلقلہ (ق ط ب ج د) پر جھٹکا دیں۔",
+      "items": [
+        {
+          "id": "10_1",
+          "arabic": "اَبْ",
+          "urdu": "قلقلہ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "10_2",
+          "arabic": "اَتْ",
+          "urdu": "اَتْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "10_3",
+          "arabic": "اَجْ",
+          "urdu": "قلقلہ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "10_4",
+          "arabic": "اَدْ",
+          "urdu": "قلقلہ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "10_5",
+          "arabic": "اَقْ",
+          "urdu": "قلقلہ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "10_6",
+          "arabic": "اَمْ",
+          "urdu": "اَمْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 11,
       "name": "تختی نمبر 11: مشق سکون",
-      "start_page": 28
+      "urdu_instruction": "اظہار، اخفاء اور ادغام کے قواعد۔",
+      "items": [
+        {
+          "id": "11_1",
+          "arabic": "اَنْعَمْتَ",
+          "urdu": "اظہار",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "11_2",
+          "arabic": "مِنْ قَبْلُ",
+          "urdu": "اخفاء",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "11_3",
+          "arabic": "مِنْ بَعْدِ",
+          "urdu": "اقلاب",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "11_4",
+          "arabic": "مَنْ یَّقُوْلُ",
+          "urdu": "ادغام",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 12,
       "name": "تختی نمبر 12: تشدید",
-      "start_page": 32
+      "urdu_instruction": "تشدید والا حرف دو بار پڑھا جاتا ہے۔",
+      "items": [
+        {
+          "id": "12_1",
+          "arabic": "اَبَّ",
+          "urdu": "اَبْ بَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "12_2",
+          "arabic": "اَبِّ",
+          "urdu": "اَبْ بِ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "12_3",
+          "arabic": "اَبُّ",
+          "urdu": "اَبْ بُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "12_4",
+          "arabic": "اِنَّ",
+          "urdu": "غنہ واجب",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "12_5",
+          "arabic": "ثُمَّ",
+          "urdu": "غنہ واجب",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "12_6",
+          "arabic": "رَبِّ",
+          "urdu": "رَبْ بِ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 13,
-      "name": "تختی نمبر 13: مشق تشدید مع سکون",
-      "start_page": 35
+      "name": "تختی نمبر 13: تشدید مع سکون",
+      "urdu_instruction": "ملا کر مضبوطی سے ادا کریں۔",
+      "items": [
+        {
+          "id": "13_1",
+          "arabic": "اِیَّاکَ",
+          "urdu": "اِیْ یَا کَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "13_2",
+          "arabic": "اَلْحَقُّ",
+          "urdu": "اَلْ حَقْ قُ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "13_3",
+          "arabic": "تَبَّتْ",
+          "urdu": "تَبْ بَتْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "13_4",
+          "arabic": "قَدَّرَ",
+          "urdu": "قَدْ دَ رَ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 14,
       "name": "تختی نمبر 14: تشدید مع تشدید",
-      "start_page": 38
+      "urdu_instruction": "دو لگاتار تشدید کی مشق۔",
+      "items": [
+        {
+          "id": "14_1",
+          "arabic": "عِلِّیِّیْنَ",
+          "urdu": "عِلْ لِیْ یِیْ نَ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "14_2",
+          "arabic": "اَلْمُزَّمِّلُ",
+          "urdu": "اَلْ مُزْ زَمْ مِ لُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "14_3",
+          "arabic": "اَلْمُدَّثِّرُ",
+          "urdu": "اَلْ مُدْ دَثْ ثِ رُ",
+          "type": "soft",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 15,
-      "name": "تختی نمبر 15: تشدید بعد حرفِ مدّہ",
-      "start_page": 40
+      "name": "تختی نمبر 15: مدِ لازم",
+      "urdu_instruction": "3 سے 4 الف کے برابر لمبا کھینچیں۔",
+      "items": [
+        {
+          "id": "15_1",
+          "arabic": "وَلَا الضَّآلِّیْنَ",
+          "urdu": "مدِ لازم",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "15_2",
+          "arabic": "اَلْحَآقَّۃُ",
+          "urdu": "مدِ لازم",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "15_3",
+          "arabic": "اَلطَّآمَّۃُ",
+          "urdu": "مدِ لازم",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 16,
-      "name": "تختی نمبر 16: تشدید بعد حرفِ لین",
-      "start_page": 42
+      "name": "تختی نمبر 16: تشدید بعد لین",
+      "urdu_instruction": "لین کے بعد تشدید کی مشق۔",
+      "items": [
+        {
+          "id": "16_1",
+          "arabic": "اَوَّلُ",
+          "urdu": "اَوْ وَ لُ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "16_2",
+          "arabic": "بَیِّنَۃٌ",
+          "urdu": "بَیْ یِ نَ ۃٌ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "16_3",
+          "arabic": "طَیِّبًا",
+          "urdu": "طَیْ یِ بًا",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     },
     {
       "id": 17,
-      "name": "تختی نمبر 17: قواعدِ تجوید و وقف",
-      "start_page": 44
-    },
-    {
-      "id": 18,
-      "name": "اختتامی دعائیں و صفحہ آخر",
-      "start_page": 50
-    }
-  ],
-  "pages": [
-    {
-      "page_number": 1,
-      "title": "صفحہ نمبر 1",
-      "image": "quraniqaida/images/page-01.png",
-      "audio": ""
-    },
-    {
-      "page_number": 2,
-      "title": "صفحہ نمبر 2",
-      "image": "quraniqaida/images/page-02.png",
-      "audio": ""
-    },
-    {
-      "page_number": 3,
-      "title": "صفحہ نمبر 3",
-      "image": "quraniqaida/images/page-03.png",
-      "audio": ""
-    },
-    {
-      "page_number": 4,
-      "title": "صفحہ نمبر 4",
-      "image": "quraniqaida/images/page-04.png",
-      "audio": ""
-    },
-    {
-      "page_number": 5,
-      "title": "صفحہ نمبر 5",
-      "image": "quraniqaida/images/page-05.png",
-      "audio": ""
-    },
-    {
-      "page_number": 6,
-      "title": "صفحہ نمبر 6",
-      "image": "quraniqaida/images/page-06.png",
-      "audio": ""
-    },
-    {
-      "page_number": 7,
-      "title": "صفحہ نمبر 7",
-      "image": "quraniqaida/images/page-07.png",
-      "audio": ""
-    },
-    {
-      "page_number": 8,
-      "title": "صفحہ نمبر 8",
-      "image": "quraniqaida/images/page-08.png",
-      "audio": ""
-    },
-    {
-      "page_number": 9,
-      "title": "صفحہ نمبر 9",
-      "image": "quraniqaida/images/page-09.png",
-      "audio": ""
-    },
-    {
-      "page_number": 10,
-      "title": "صفحہ نمبر 10",
-      "image": "quraniqaida/images/page-10.png",
-      "audio": ""
-    },
-    {
-      "page_number": 11,
-      "title": "صفحہ نمبر 11",
-      "image": "quraniqaida/images/page-11.png",
-      "audio": ""
-    },
-    {
-      "page_number": 12,
-      "title": "صفحہ نمبر 12",
-      "image": "quraniqaida/images/page-12.png",
-      "audio": ""
-    },
-    {
-      "page_number": 13,
-      "title": "صفحہ نمبر 13",
-      "image": "quraniqaida/images/page-13.png",
-      "audio": ""
-    },
-    {
-      "page_number": 14,
-      "title": "صفحہ نمبر 14",
-      "image": "quraniqaida/images/page-14.png",
-      "audio": ""
-    },
-    {
-      "page_number": 15,
-      "title": "صفحہ نمبر 15",
-      "image": "quraniqaida/images/page-15.png",
-      "audio": ""
-    },
-    {
-      "page_number": 16,
-      "title": "صفحہ نمبر 16",
-      "image": "quraniqaida/images/page-16.png",
-      "audio": ""
-    },
-    {
-      "page_number": 17,
-      "title": "صفحہ نمبر 17",
-      "image": "quraniqaida/images/page-17.png",
-      "audio": ""
-    },
-    {
-      "page_number": 18,
-      "title": "صفحہ نمبر 18",
-      "image": "quraniqaida/images/page-18.png",
-      "audio": ""
-    },
-    {
-      "page_number": 19,
-      "title": "صفحہ نمبر 19",
-      "image": "quraniqaida/images/page-19.png",
-      "audio": ""
-    },
-    {
-      "page_number": 20,
-      "title": "صفحہ نمبر 20",
-      "image": "quraniqaida/images/page-20.png",
-      "audio": ""
-    },
-    {
-      "page_number": 21,
-      "title": "صفحہ نمبر 21",
-      "image": "quraniqaida/images/page-21.png",
-      "audio": ""
-    },
-    {
-      "page_number": 22,
-      "title": "صفحہ نمبر 22",
-      "image": "quraniqaida/images/page-22.png",
-      "audio": ""
-    },
-    {
-      "page_number": 23,
-      "title": "صفحہ نمبر 23",
-      "image": "quraniqaida/images/page-23.png",
-      "audio": ""
-    },
-    {
-      "page_number": 24,
-      "title": "صفحہ نمبر 24",
-      "image": "quraniqaida/images/page-24.png",
-      "audio": ""
-    },
-    {
-      "page_number": 25,
-      "title": "صفحہ نمبر 25",
-      "image": "quraniqaida/images/page-25.png",
-      "audio": ""
-    },
-    {
-      "page_number": 26,
-      "title": "صفحہ نمبر 26",
-      "image": "quraniqaida/images/page-26.png",
-      "audio": ""
-    },
-    {
-      "page_number": 27,
-      "title": "صفحہ نمبر 27",
-      "image": "quraniqaida/images/page-27.png",
-      "audio": ""
-    },
-    {
-      "page_number": 28,
-      "title": "صفحہ نمبر 28",
-      "image": "quraniqaida/images/page-28.png",
-      "audio": ""
-    },
-    {
-      "page_number": 29,
-      "title": "صفحہ نمبر 29",
-      "image": "quraniqaida/images/page-29.png",
-      "audio": ""
-    },
-    {
-      "page_number": 30,
-      "title": "صفحہ نمبر 30",
-      "image": "quraniqaida/images/page-30.png",
-      "audio": ""
-    },
-    {
-      "page_number": 31,
-      "title": "صفحہ نمبر 31",
-      "image": "quraniqaida/images/page-31.png",
-      "audio": ""
-    },
-    {
-      "page_number": 32,
-      "title": "صفحہ نمبر 32",
-      "image": "quraniqaida/images/page-32.png",
-      "audio": ""
-    },
-    {
-      "page_number": 33,
-      "title": "صفحہ نمبر 33",
-      "image": "quraniqaida/images/page-33.png",
-      "audio": ""
-    },
-    {
-      "page_number": 34,
-      "title": "صفحہ نمبر 34",
-      "image": "quraniqaida/images/page-34.png",
-      "audio": ""
-    },
-    {
-      "page_number": 35,
-      "title": "صفحہ نمبر 35",
-      "image": "quraniqaida/images/page-35.png",
-      "audio": ""
-    },
-    {
-      "page_number": 36,
-      "title": "صفحہ نمبر 36",
-      "image": "quraniqaida/images/page-36.png",
-      "audio": ""
-    },
-    {
-      "page_number": 37,
-      "title": "صفحہ نمبر 37",
-      "image": "quraniqaida/images/page-37.png",
-      "audio": ""
-    },
-    {
-      "page_number": 38,
-      "title": "صفحہ نمبر 38",
-      "image": "quraniqaida/images/page-38.png",
-      "audio": ""
-    },
-    {
-      "page_number": 39,
-      "title": "صفحہ نمبر 39",
-      "image": "quraniqaida/images/page-39.png",
-      "audio": ""
-    },
-    {
-      "page_number": 40,
-      "title": "صفحہ نمبر 40",
-      "image": "quraniqaida/images/page-40.png",
-      "audio": ""
-    },
-    {
-      "page_number": 41,
-      "title": "صفحہ نمبر 41",
-      "image": "quraniqaida/images/page-41.png",
-      "audio": ""
-    },
-    {
-      "page_number": 42,
-      "title": "صفحہ نمبر 42",
-      "image": "quraniqaida/images/page-42.png",
-      "audio": ""
-    },
-    {
-      "page_number": 43,
-      "title": "صفحہ نمبر 43",
-      "image": "quraniqaida/images/page-43.png",
-      "audio": ""
-    },
-    {
-      "page_number": 44,
-      "title": "صفحہ نمبر 44",
-      "image": "quraniqaida/images/page-44.png",
-      "audio": ""
-    },
-    {
-      "page_number": 45,
-      "title": "صفحہ نمبر 45",
-      "image": "quraniqaida/images/page-45.png",
-      "audio": ""
-    },
-    {
-      "page_number": 46,
-      "title": "صفحہ نمبر 46",
-      "image": "quraniqaida/images/page-46.png",
-      "audio": ""
-    },
-    {
-      "page_number": 47,
-      "title": "صفحہ نمبر 47",
-      "image": "quraniqaida/images/page-47.png",
-      "audio": ""
-    },
-    {
-      "page_number": 48,
-      "title": "صفحہ نمبر 48",
-      "image": "quraniqaida/images/page-48.png",
-      "audio": ""
-    },
-    {
-      "page_number": 49,
-      "title": "صفحہ نمبر 49",
-      "image": "quraniqaida/images/page-49.png",
-      "audio": ""
-    },
-    {
-      "page_number": 50,
-      "title": "صفحہ نمبر 50",
-      "image": "quraniqaida/images/page-50.png",
-      "audio": ""
+      "name": "تختی نمبر 17: قواعدِ وقف",
+      "urdu_instruction": "آیت کے آخر میں سانس توڑنے کے اصول۔",
+      "items": [
+        {
+          "id": "17_1",
+          "arabic": "الْعٰلَمِیْنَ ۝",
+          "urdu": "وقف: الْعٰلَمِیْنْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "17_2",
+          "arabic": "اَحَدٌ ۝",
+          "urdu": "وقف: اَحَدْ",
+          "type": "bold",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "17_3",
+          "arabic": "اَبَدًا ۝",
+          "urdu": "وقف: اَبَدَا",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        },
+        {
+          "id": "17_4",
+          "arabic": "اَلْقَارِعَۃُ ۝",
+          "urdu": "وقف: اَلْقَارِعَہْ",
+          "type": "normal",
+          "default_audio": "",
+          "custom_audio": ""
+        }
+      ]
     }
   ]
 }
