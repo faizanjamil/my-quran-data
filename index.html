@@ -2,139 +2,165 @@
 <html lang="ur" dir="rtl">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>قرآن پاک اور قرآنی قاعدہ</title>
+    <meta charset="UTF-8">
+    <title>My Custom Quran & Qaida Preview</title>
     <style>
         @font-face {
-            font-family: 'IndoPakNastaleeq';
-            src: url('fonts/indopak-nastaleeq.woff2') format('woff2'),
-                url('fonts/indopak-nastaleeq.ttf') format('truetype'),
-                url('Arabic/fonts/indopak-nastaleeq.woff2') format('woff2'),
-                url('Arabic/fonts/indopak-nastaleeq.ttf') format('truetype');
-            font-display: swap;
+            font-family: 'IndopakNastaleeq';
+            src: url('./fonts/indopak-nastaleeq.woff2') format('woff2'),
+                url('./fonts/indopak-nastaleeq.ttf') format('truetype');
         }
 
         body {
-            font-family: 'IndoPakNastaleeq', 'Noto Nastaliq Urdu', Tahoma, sans-serif;
-            background: #f4f6f5;
-            color: #1b2622;
+            font-family: system-ui, sans-serif;
+            background: #f4f6f8;
+            color: #1a202c;
             margin: 0;
             padding: 20px;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #ffffff;
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
             border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         .tabs {
             display: flex;
             gap: 10px;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
         }
 
-        .btn {
-            background: #0b4f32;
-            color: #ffffff;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
+        .tab-btn {
+            padding: 10px 20px;
             font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background: #edf2f7;
+            color: #4a5568;
             cursor: pointer;
         }
 
-        .btn.secondary {
-            background: #e9efec;
-            color: #0b4f32;
-        }
-
-        .btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
+        .tab-btn.active {
+            background: #0b4f32;
+            color: white;
         }
 
         .controls {
             display: flex;
-            gap: 12px;
-            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
-            margin: 14px 0;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #edf2f7;
         }
 
-        select {
-            padding: 8px 12px;
+        select,
+        button {
+            padding: 10px 14px;
             font-size: 15px;
             border-radius: 8px;
-            border: 1px solid #cbd5d0;
-            background: #fff;
+            border: 1px solid #cbd5e0;
+            background: white;
+            cursor: pointer;
         }
 
-        .page-nav {
+        .ayah-card {
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .arabic {
+            font-family: 'IndopakNastaleeq', serif;
+            font-size: 32px;
+            line-height: 2.3;
+            color: #0b4f32;
+            margin-bottom: 10px;
+        }
+
+        .trans {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .en-text {
+            direction: ltr;
+            text-align: left;
+            font-size: 17px;
+            color: #4a5568;
+        }
+
+        .actions {
             display: flex;
-            gap: 14px;
             align-items: center;
-            justify-content: center;
-            margin: 18px 0;
+            gap: 15px;
             flex-wrap: wrap;
         }
 
-        .qaida-img-wrap {
-            text-align: center;
-            margin-top: 12px;
+        audio {
+            height: 34px;
+            width: 260px;
         }
 
-        .qaida-img-wrap img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #dce5e0;
-            border-radius: 8px;
-            background: #fafafa;
+        .tafsir-btn {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border-color: #bee3f8;
+            font-weight: bold;
         }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .tile {
-            border: 1px solid #d9e2dd;
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-            background: #fbfdfc;
-        }
-
-        .tile.soft {
-            border-color: #198754;
-            background: #eefaf3;
-        }
-
-        .ar {
-            font-size: 28px;
-            line-height: 1.8;
-        }
-
-        .ur {
-            font-size: 14px;
-            color: #44524c;
-        }
-
-        .hidden {
+        .tafsir-box {
             display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fffaf0;
+            border-right: 4px solid #dd6b20;
+            border-radius: 6px;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #2d3748;
         }
 
-        .surah-box {
-            line-height: 2.2;
-            font-size: 24px;
-            margin-top: 14px;
+        .qaida-viewer {
+            text-align: center;
+        }
+
+        .qaida-img {
+            max-width: 100%;
+            max-height: 75vh;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 15px 0;
+        }
+
+        .nav-btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .nav-btns button {
+            background: #0b4f32;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+        }
+
+        .nav-btns button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
         }
     </style>
 </head>
@@ -142,276 +168,118 @@
 <body>
     <div class="container">
         <div class="tabs">
-            <button id="tabQuranBtn" class="btn secondary" onclick="switchTab('quran')">قرآن پاک</button>
-            <button id="tabQaidaBtn" class="btn" onclick="switchTab('qaida')">قرآنی قاعدہ (50 صفحات)</button>
+            <button id="tabQuran" class="tab-btn active" onclick="switchTab('quran')">📖 قرآنِ پاک</button>
+            <button id="tabQaida" class="tab-btn" onclick="switchTab('qaida')">📚 قرآنی قاعدہ (50 صفحات)</button>
         </div>
-
-        <!-- قرآن پاک سیکشن -->
-        <div id="quranSection" class="hidden">
+        <div id="quranSection">
             <div class="controls">
-                <select id="surahSelect" onchange="loadSurah()"></select>
+                <select id="juzSelect">
+                    <option value="">تمام پارے (30 Juz)</option>
+                </select>
+                <select id="surahSelect"></select>
+                <select id="scriptSelect">
+                    <option value="./Arabic/quran-indopak-nastaleeq.json">انڈو پاک نستعلیق</option>
+                    <option value="./Arabic/quran-uthmani.json">رسم عثمانی</option>
+                    <option value="./Arabic/quran-simple.json">عربی سادہ</option>
+                </select>
+                <select id="transSelect">
+                    <option value="./Translations/ur-kanzuliman.json">کنزالایمان (اردو)</option>
+                    <option value="./Translations/ur-qadri.json">عرفان القرآن (اردو)</option>
+                    <option value="./Translations/en-ahmedraza.json">Kanzul Iman (English)</option>
+                </select>
             </div>
-            <div id="quranContent" class="surah-box"></div>
+            <div id="quranContent">لوڈ ہو رہا ہے...</div>
         </div>
-
-        <!-- قرآنی قاعدہ سیکشن -->
-        <div id="qaidaSection">
+        <div id="qaidaSection" style="display: none;">
             <div class="controls">
-                <select id="lessonSelect" onchange="onLessonChange()"></select>
-                <span id="lessonInstruction" style="color:#44524c;font-size:14px;"></span>
+                <select id="lessonSelect"></select>
+                <select id="pageSelect"></select>
             </div>
-
-            <div class="page-nav">
-                <button id="prevPageBtn" class="btn" onclick="changePage(-1)">→ پچھلا صفحہ</button>
-                <span id="pageIndicator" style="font-weight:bold;font-size:17px;">صفحہ 1 / 50</span>
-                <button id="nextPageBtn" class="btn" onclick="changePage(1)">اگلا صفحہ ←</button>
+            <div class="qaida-viewer">
+                <div class="nav-btns">
+                    <button id="prevPageBtn" onclick="changeQaidaPage(-1)">⬅ پچھلا صفحہ</button>
+                    <span id="pageIndicator" style="font-weight: bold; font-size: 16px;">صفحہ 1 / 50</span>
+                    <button id="nextPageBtn" onclick="changeQaidaPage(1)">اگلا صفحہ ➡</button>
+                </div>
+                <img id="qaidaImage" class="qaida-img" src="" alt="Qurani Qaida Page">
             </div>
-
-            <div class="qaida-img-wrap">
-                <img id="qaidaPageImg" src="quraniqaida/images/page-01.png" alt="Qurani Qaida Page" />
-            </div>
-
-            <div id="lessonItemsGrid" class="grid"></div>
         </div>
     </div>
-
     <script>
-        const TOTAL_QAIDA_PAGES = 50;
-        let currentPage = 1;
-        let qaidaData = null;
-        let quranIndexData = null;
-
-        function formatPageNum(num) {
-            return String(num).padStart(2, '0');
-        }
-
-        function renderQaidaPage(pageNum) {
-            currentPage = Math.max(1, Math.min(TOTAL_QAIDA_PAGES, pageNum));
-            const imgEl = document.getElementById('qaidaPageImg');
-            const indEl = document.getElementById('pageIndicator');
-            const prevBtn = document.getElementById('prevPageBtn');
-            const nextBtn = document.getElementById('nextPageBtn');
-
-            imgEl.src = `quraniqaida/images/page-${formatPageNum(currentPage)}.png`;
-            imgEl.alt = `صفحہ ${currentPage} - قرآنی قاعدہ`;
-            indEl.textContent = `صفحہ ${currentPage} / ${TOTAL_QAIDA_PAGES}`;
-
-            prevBtn.disabled = currentPage <= 1;
-            nextBtn.disabled = currentPage >= TOTAL_QAIDA_PAGES;
-        }
-
-        function changePage(delta) {
-            renderQaidaPage(currentPage + delta);
-            updateLessonDropdownLabel();
-        }
-
-        function getEstimatedPageForLesson(idx, totalLessons) {
-            if (!totalLessons || totalLessons <= 1) return 1;
-            return Math.max(1, Math.min(TOTAL_QAIDA_PAGES, Math.round((idx * (TOTAL_QAIDA_PAGES - 1)) / (totalLessons - 1)) + 1));
-        }
-
-        function updateLessonDropdownLabel() {
-            const selectEl = document.getElementById('lessonSelect');
-            if (!qaidaData || !Array.isArray(qaidaData.lessons) || !selectEl.options.length) return;
-            const idx = selectEl.selectedIndex;
-            const lesson = qaidaData.lessons[idx];
-            if (!lesson) return;
-            const pageForOpt = lesson.page || lesson.start_page || currentPage;
-            selectEl.options[idx].textContent = `${lesson.name || ('تختی ' + (idx + 1))} (صفحہ ${pageForOpt})`;
-        }
-
-        function onLessonChange() {
-            const selectEl = document.getElementById('lessonSelect');
-            const idx = selectEl.selectedIndex;
-            if (!qaidaData || !Array.isArray(qaidaData.lessons) || !qaidaData.lessons[idx]) return;
-
-            const lesson = qaidaData.lessons[idx];
-            const targetPage = lesson.page || lesson.start_page || getEstimatedPageForLesson(idx, qaidaData.lessons.length);
-            renderQaidaPage(targetPage);
-
-            document.getElementById('lessonInstruction').textContent = lesson.urdu_instruction || '';
-
-            const grid = document.getElementById('lessonItemsGrid');
-            grid.innerHTML = '';
-            if (Array.isArray(lesson.items)) {
-                lesson.items.forEach(item => {
-                    const div = document.createElement('div');
-                    div.className = 'tile' + (item.type === 'soft' ? ' soft' : '');
-                    div.innerHTML = `<div class="ar">${item.arabic || ''}</div><div class="ur">${item.urdu || ''}</div>`;
-                    grid.appendChild(div);
-                });
-            }
-            updateLessonDropdownLabel();
-        }
-
-        async function initQaida() {
-            try {
-                const res = await fetch('quraniqaida/qaida.json');
-                qaidaData = await res.json();
-                const selectEl = document.getElementById('lessonSelect');
-                selectEl.innerHTML = '';
-
-                (qaidaData.lessons || []).forEach((lesson, idx) => {
-                    const p = lesson.page || lesson.start_page || getEstimatedPageForLesson(idx, qaidaData.lessons.length);
-                    const opt = document.createElement('option');
-                    opt.value = idx;
-                    opt.textContent = `${lesson.name || ('تختی ' + (idx + 1))} (صفحہ ${p})`;
-                    selectEl.appendChild(opt);
-                });
-
-                renderQaidaPage(1);
-                onLessonChange();
-            } catch (err) {
-                console.error('Qaida load error:', err);
-                renderQaidaPage(1);
-            }
-        }
-
-        async function fetchFirstAvailableJson(paths) {
-            for (const p of paths) {
-                try {
-                    const res = await fetch(p);
-                    if (res.ok) return await res.json();
-                } catch (_) {}
-            }
-            throw new Error('Could not load any of: ' + paths.join(', '));
-        }
-
-        function extractSurahVerses(data, surahNum) {
-            if (!data) return [];
-            const sKey = String(surahNum);
-
-            // Case 1: Array of ayah objects [{ surah: 1, ayah: 1, text: "..." }, ...]
-            if (Array.isArray(data)) {
-                // Check if it's an array of surah objects [{ number: 1, ayahs: [...] }, ...]
-                if (data.length > 0 && Array.isArray(data[0]?.ayahs || data[0]?.verses)) {
-                    const surahObj = data.find(s => String(s.number || s.surah || s.id) === sKey) || data[Number(surahNum) - 1];
-                    return surahObj ? (surahObj.ayahs || surahObj.verses || []) : [];
-                }
-                return data.filter(v => String(v.surah || v.surah_number || v.sura) === sKey);
-            }
-
-            // Case 2: Nested under data.surahs or data.data.surahs
-            const surahsArr = data.surahs || data.data?.surahs;
-            if (Array.isArray(surahsArr)) {
-                const surahObj = surahsArr.find(s => String(s.number || s.surah || s.id) === sKey) || surahsArr[Number(surahNum) - 1];
-                if (surahObj && Array.isArray(surahObj.ayahs || surahObj.verses)) {
-                    return surahObj.ayahs || surahObj.verses;
-                }
-            }
-
-            // Case 3: Flat verses under data.verses or data.ayahs or data.data
-            const flatArr = data.verses || data.ayahs || (Array.isArray(data.data) ? data.data : null);
-            if (Array.isArray(flatArr)) {
-                return flatArr.filter(v => String(v.surah || v.surah_number || v.sura) === sKey);
-            }
-
-            // Case 4: Object keyed by surah number { "1": [...] } or { "1": { "1": "..." } }
-            const keyed = data[sKey];
-            if (Array.isArray(keyed)) return keyed;
-            if (keyed && typeof keyed === 'object') {
-                return Object.entries(keyed).map(([ayahNo, val]) =>
-                    typeof val === 'string'
-                        ? { ayah: Number(ayahNo), text: val }
-                        : { ayah: Number(ayahNo), ...val }
-                );
-            }
-
-            return [];
-        }
-
-        let cachedArabicData = null;
-        let cachedUrduData = null;
-
-        async function initQuran() {
-            try {
-                quranIndexData = await fetchFirstAvailableJson(['meta/quran-meta.json', 'Meta/quran-meta.json']);
-                const sel = document.getElementById('surahSelect');
-                sel.innerHTML = '';
-
-                const list = Array.isArray(quranIndexData)
-                    ? quranIndexData
-                    : (Array.isArray(quranIndexData?.surahs?.references)
-                        ? quranIndexData.surahs.references
-                        : (Array.isArray(quranIndexData?.surahs) ? quranIndexData.surahs : []));
-
-                list.forEach((s, i) => {
-                    const opt = document.createElement('option');
-                    opt.value = s.number || (i + 1);
-                    opt.textContent = `${s.number || (i + 1)}. ${s.name || s.name_urdu || 'سورۃ'}`;
-                    sel.appendChild(opt);
-                });
-
-                if (list.length) loadSurah();
-            } catch (e) {
-                console.error('Quran meta load error:', e);
-            }
-        }
-
-        async function loadSurah() {
-            const surahNum = document.getElementById('surahSelect').value || '1';
-            const box = document.getElementById('quranContent');
-            box.innerHTML = '<p style="color:#52606d;font-size:16px;">سورۃ لوڈ ہو رہی ہے...</p>';
-            try {
-                if (!cachedArabicData) {
-                    cachedArabicData = await fetchFirstAvailableJson([
-                        'Arabic/quran-indopak-nastaleeq.json',
-                        'arabic/quran-indopak-nastaleeq.json',
-                        'Arabic/quran-uthmani.json',
-                        'arabic/quran-uthmani.json'
-                    ]);
-                }
-                if (!cachedUrduData) {
-                    cachedUrduData = await fetchFirstAvailableJson([
-                        'Translations/ur-kanzuliman.json',
-                        'translations/ur-kanzuliman.json',
-                        'Translations/ur-qadri.json',
-                        'translations/ur-qadri.json'
-                    ]);
-                }
-
-                const arVerses = extractSurahVerses(cachedArabicData, surahNum);
-                const urVerses = extractSurahVerses(cachedUrduData, surahNum);
-
-                if (!arVerses.length) {
-                    box.innerHTML = '<p style="color:#b91c1c;font-size:16px;">اس سورۃ کی آیات کا ڈیٹا نہیں ملا۔</p>';
-                    return;
-                }
-
-                box.innerHTML = arVerses.map((v, idx) => {
-                    const arText = typeof v === 'string' ? v : (v.text || v.arabic || v.ayah_text || '');
-                    const ayahNo = (typeof v === 'object' && (v.ayah || v.verse || v.number || v.numberInSurah)) || (idx + 1);
-                    const urObj = urVerses[idx];
-                    const urText = typeof urObj === 'string' ? urObj : (urObj?.text || urObj?.translation || urObj?.urdu || '');
-                    const tr = urText ? `<div style="font-size:17px;color:#33413c;line-height:1.8;margin-top:4px;">${urText}</div>` : '';
-                    return `<div style="margin-bottom:14px;border-bottom:1px solid #eef2f0;padding-bottom:10px;"><div>${arText} <small style="color:#0b4f32;">(${ayahNo})</small></div>${tr}</div>`;
-                }).join('');
-            } catch (e) {
-                console.error('Surah load error:', e);
-                box.innerHTML = `<p style="color:#b91c1c;font-size:16px;">سورۃ لوڈ کرنے میں مسئلہ پیش آیا: ${e.message}</p>`;
-            }
-        }
-
+        let arabicData = [], transData = [], audioData = [], tafsirData = [], qaidaData = null, currentQaidaPage = 1;
         function switchTab(tab) {
-            const quranSec = document.getElementById('quranSection');
-            const qaidaSec = document.getElementById('qaidaSection');
-            const qBtn = document.getElementById('tabQuranBtn');
-            const kdBtn = document.getElementById('tabQaidaBtn');
-
-            if (tab === 'quran') {
-                quranSec.classList.remove('hidden');
-                qaidaSec.classList.add('hidden');
-                qBtn.classList.remove('secondary');
-                kdBtn.classList.add('secondary');
-            } else {
-                qaidaSec.classList.remove('hidden');
-                quranSec.classList.add('hidden');
-                kdBtn.classList.remove('secondary');
-                qBtn.classList.add('secondary');
-            }
+            document.getElementById('quranSection').style.display = tab === 'quran' ? 'block' : 'none';
+            document.getElementById('qaidaSection').style.display = tab === 'qaida' ? 'block' : 'none';
+            document.getElementById('tabQuran').classList.toggle('active', tab === 'quran');
+            document.getElementById('tabQaida').classList.toggle('active', tab === 'qaida');
+            if (tab === 'qaida' && !qaidaData) initQaida();
         }
-
-        initQaida();
+        async function initQuran() {
+            const [metaRes, audioRes, juzRes] = await Promise.all([
+                fetch('./meta/quran-meta.json').then(r => r.json()),
+                fetch('./Audio/ar-alafasy.json').then(r => r.json()),
+                fetch('./meta/juz-index.json').then(r => r.json())
+            ]);
+            audioData = audioRes;
+            const juzSelect = document.getElementById('juzSelect');
+            juzRes.forEach(j => { const o = document.createElement('option'); o.value = j.start.surah - 1; o.textContent = 'پارہ ' + j.juz_number + ': ' + j.name; juzSelect.appendChild(o); });
+            const surahSelect = document.getElementById('surahSelect');
+            metaRes.surahs.references.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = s.number + '. ' + s.name + ' (' + s.englishName + ')'; surahSelect.appendChild(o); });
+            juzSelect.onchange = () => { if (juzSelect.value !== '') { surahSelect.value = juzSelect.value; renderSurah(); } };
+            surahSelect.onchange = renderSurah;
+            document.getElementById('scriptSelect').onchange = loadQuranFiles;
+            document.getElementById('transSelect').onchange = loadQuranFiles;
+            await loadQuranFiles();
+        }
+        async function loadQuranFiles() {
+            [arabicData, transData] = await Promise.all([
+                fetch(document.getElementById('scriptSelect').value).then(r => r.json()),
+                fetch(document.getElementById('transSelect').value).then(r => r.json())
+            ]);
+            renderSurah();
+        }
+        async function renderSurah() {
+            const idx = parseInt(document.getElementById('surahSelect').value), surahNum = idx + 1;
+            const isEn = document.getElementById('transSelect').value.includes('en-');
+            const box = document.getElementById('quranContent');
+            box.innerHTML = 'لوڈ ہو رہا ہے...';
+            try { tafsirData = await fetch('./Tafsirs/ibn-kathir/' + surahNum + '.json').then(r => r.json()); } catch (e) { tafsirData = []; }
+            box.innerHTML = '';
+            arabicData[idx].ayahs.forEach((ayah, i) => {
+                const taf = tafsirData.find(t => t.verse_key === surahNum + ':' + (i + 1));
+                const div = document.createElement('div'); div.className = 'ayah-card';
+                const ar = document.createElement('div'); ar.className = 'arabic'; ar.textContent = ayah.text; div.appendChild(ar);
+                const tr = document.createElement('div'); tr.className = 'trans' + (isEn ? ' en-text' : ''); tr.textContent = transData[idx].ayahs[i]?.text || ''; div.appendChild(tr);
+                const act = document.createElement('div'); act.className = 'actions';
+                const aud = document.createElement('audio'); aud.controls = true; aud.preload = 'none'; aud.src = audioData[idx].ayahs[i]?.audio || ''; act.appendChild(aud);
+                if (taf) {
+                    const btn = document.createElement('button'); btn.className = 'tafsir-btn'; btn.textContent = '📖 تفسیر ابن کثیر';
+                    const tBox = document.createElement('div'); tBox.className = 'tafsir-box'; tBox.innerHTML = taf.text;
+                    btn.onclick = () => { tBox.style.display = tBox.style.display === 'block' ? 'none' : 'block'; };
+                    act.appendChild(btn); div.appendChild(act); div.appendChild(tBox);
+                } else { div.appendChild(act); }
+                box.appendChild(div);
+            });
+        }
+        async function initQaida() {
+            qaidaData = await fetch('./quraniqaida/qaida.json').then(r => r.json());
+            const lSel = document.getElementById('lessonSelect'), pSel = document.getElementById('pageSelect');
+            qaidaData.lessons.forEach(l => { const o = document.createElement('option'); o.value = l.start_page; o.textContent = l.name + ' (صفحہ ' + l.start_page + ')'; lSel.appendChild(o); });
+            qaidaData.pages.forEach(p => { const o = document.createElement('option'); o.value = p.page_number; o.textContent = p.title; pSel.appendChild(o); });
+            lSel.onchange = () => showQaidaPage(parseInt(lSel.value));
+            pSel.onchange = () => showQaidaPage(parseInt(pSel.value));
+            showQaidaPage(1);
+        }
+        function showQaidaPage(n) {
+            if (!qaidaData || n < 1 || n > qaidaData.total_pages) return;
+            currentQaidaPage = n;
+            document.getElementById('qaidaImage').src = './' + qaidaData.pages[n - 1].image;
+            document.getElementById('pageSelect').value = n;
+            document.getElementById('pageIndicator').textContent = 'صفحہ ' + n + ' / ' + qaidaData.total_pages;
+            document.getElementById('prevPageBtn').disabled = n <= 1;
+            document.getElementById('nextPageBtn').disabled = n >= qaidaData.total_pages;
+        }
+        function changeQaidaPage(d) { showQaidaPage(currentQaidaPage + d); }
         initQuran();
     </script>
 </body>
