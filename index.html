@@ -8,7 +8,9 @@
     <style>
         @font-face {
             font-family: 'IndoPakNastaleeq';
-            src: url('Arabic/fonts/indopak-nastaleeq.woff2') format('woff2'),
+            src: url('fonts/indopak-nastaleeq.woff2') format('woff2'),
+                url('fonts/indopak-nastaleeq.ttf') format('truetype'),
+                url('Arabic/fonts/indopak-nastaleeq.woff2') format('woff2'),
                 url('Arabic/fonts/indopak-nastaleeq.ttf') format('truetype');
             font-display: swap;
         }
@@ -265,51 +267,128 @@
             }
         }
 
-async function initQuran() {
-    try {
-        const res = await fetch('meta/quran-meta.json');
-        quranIndexData = await res.json();
-        const sel = document.getElementById('surahSelect');
-        sel.innerHTML = '';
+        async function fetchFirstAvailableJson(paths) {
+            for (const p of paths) {
+                try {
+                    const res = await fetch(p);
+                    if (res.ok) return await res.json();
+                } catch (_) {}
+            }
+            throw new Error('Could not load any of: ' + paths.join(', '));
+        }
 
-        const list = Array.isArray(quranIndexData)
-            ? quranIndexData
-            : (Array.isArray(quranIndexData?.surahs?.references)
-                ? quranIndexData.surahs.references
-                : (Array.isArray(quranIndexData?.surahs) ? quranIndexData.surahs : []));
+        function extractSurahVerses(data, surahNum) {
+            if (!data) return [];
+            const sKey = String(surahNum);
 
-        list.forEach((s, i) => {
-            const opt = document.createElement('option');
-            opt.value = s.number || (i + 1);
-            opt.textContent = `${s.number || (i + 1)}. ${s.name || s.name_urdu || 'سورۃ'}`;
-            sel.appendChild(opt);
-        });
+            // Case 1: Array of ayah objects [{ surah: 1, ayah: 1, text: "..." }, ...]
+            if (Array.isArray(data)) {
+                // Check if it's an array of surah objects [{ number: 1, ayahs: [...] }, ...]
+                if (data.length > 0 && Array.isArray(data[0]?.ayahs || data[0]?.verses)) {
+                    const surahObj = data.find(s => String(s.number || s.surah || s.id) === sKey) || data[Number(surahNum) - 1];
+                    return surahObj ? (surahObj.ayahs || surahObj.verses || []) : [];
+                }
+                return data.filter(v => String(v.surah || v.surah_number || v.sura) === sKey);
+            }
 
-        if (list.length) loadSurah();
-    } catch (e) {
-        console.error('Quran meta load error:', e);
-    }
-}
+            // Case 2: Nested under data.surahs or data.data.surahs
+            const surahsArr = data.surahs || data.data?.surahs;
+            if (Array.isArray(surahsArr)) {
+                const surahObj = surahsArr.find(s => String(s.number || s.surah || s.id) === sKey) || surahsArr[Number(surahNum) - 1];
+                if (surahObj && Array.isArray(surahObj.ayahs || surahObj.verses)) {
+                    return surahObj.ayahs || surahObj.verses;
+                }
+            }
+
+            // Case 3: Flat verses under data.verses or data.ayahs or data.data
+            const flatArr = data.verses || data.ayahs || (Array.isArray(data.data) ? data.data : null);
+            if (Array.isArray(flatArr)) {
+                return flatArr.filter(v => String(v.surah || v.surah_number || v.sura) === sKey);
+            }
+
+            // Case 4: Object keyed by surah number { "1": [...] } or { "1": { "1": "..." } }
+            const keyed = data[sKey];
+            if (Array.isArray(keyed)) return keyed;
+            if (keyed && typeof keyed === 'object') {
+                return Object.entries(keyed).map(([ayahNo, val]) =>
+                    typeof val === 'string'
+                        ? { ayah: Number(ayahNo), text: val }
+                        : { ayah: Number(ayahNo), ...val }
+                );
+            }
+
+            return [];
+        }
+
+        let cachedArabicData = null;
+        let cachedUrduData = null;
+
+        async function initQuran() {
+            try {
+                quranIndexData = await fetchFirstAvailableJson(['meta/quran-meta.json', 'Meta/quran-meta.json']);
+                const sel = document.getElementById('surahSelect');
+                sel.innerHTML = '';
+
+                const list = Array.isArray(quranIndexData)
+                    ? quranIndexData
+                    : (Array.isArray(quranIndexData?.surahs?.references)
+                        ? quranIndexData.surahs.references
+                        : (Array.isArray(quranIndexData?.surahs) ? quranIndexData.surahs : []));
+
+                list.forEach((s, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = s.number || (i + 1);
+                    opt.textContent = `${s.number || (i + 1)}. ${s.name || s.name_urdu || 'سورۃ'}`;
+                    sel.appendChild(opt);
+                });
+
+                if (list.length) loadSurah();
+            } catch (e) {
+                console.error('Quran meta load error:', e);
+            }
+        }
 
         async function loadSurah() {
-            const surahNum = document.getElementById('surahSelect').value;
+            const surahNum = document.getElementById('surahSelect').value || '1';
             const box = document.getElementById('quranContent');
+            box.innerHTML = '<p style="color:#52606d;font-size:16px;">سورۃ لوڈ ہو رہی ہے...</p>';
             try {
-                const [arRes, urRes] = await Promise.all([
-                    fetch('Arabic/quran-indopak-nastaleeq.json'),
-                    fetch('Translations/ur-kanzuliman.json')
-                ]);
-                const arData = await arRes.json();
-                const urData = await urRes.json();
-                const arVerses = Array.isArray(arData) ? arData.filter(v => String(v.surah || v.surah_number) === String(surahNum)) : [];
-                const urVerses = Array.isArray(urData) ? urData.filter(v => String(v.surah || v.surah_number) === String(surahNum)) : [];
+                if (!cachedArabicData) {
+                    cachedArabicData = await fetchFirstAvailableJson([
+                        'Arabic/quran-indopak-nastaleeq.json',
+                        'arabic/quran-indopak-nastaleeq.json',
+                        'Arabic/quran-uthmani.json',
+                        'arabic/quran-uthmani.json'
+                    ]);
+                }
+                if (!cachedUrduData) {
+                    cachedUrduData = await fetchFirstAvailableJson([
+                        'Translations/ur-kanzuliman.json',
+                        'translations/ur-kanzuliman.json',
+                        'Translations/ur-qadri.json',
+                        'translations/ur-qadri.json'
+                    ]);
+                }
+
+                const arVerses = extractSurahVerses(cachedArabicData, surahNum);
+                const urVerses = extractSurahVerses(cachedUrduData, surahNum);
+
+                if (!arVerses.length) {
+                    box.innerHTML = '<p style="color:#b91c1c;font-size:16px;">اس سورۃ کی آیات کا ڈیٹا نہیں ملا۔</p>';
+                    return;
+                }
 
                 box.innerHTML = arVerses.map((v, idx) => {
-                    const tr = urVerses[idx] ? `<div style="font-size:17px;color:#33413c;line-height:1.7;">${urVerses[idx].text || urVerses[idx].translation || ''}</div>` : '';
-                    return `<div style="margin-bottom:14px;border-bottom:1px solid #eef2f0;padding-bottom:8px;"><div>${v.text || ''} <small>(${v.ayah || v.verse || idx + 1})</small></div>${tr}</div>`;
+                    const arText = typeof v === 'string' ? v : (v.text || v.arabic || v.ayah_text || '');
+                    const ayahNo = (typeof v === 'object' && (v.ayah || v.verse || v.number || v.numberInSurah)) || (idx + 1);
+                    const urObj = urVerses[idx];
+                    const urText = typeof urObj === 'string' ? urObj : (urObj?.text || urObj?.translation || urObj?.urdu || '');
+                    const tr = urText ? `<div style="font-size:17px;color:#33413c;line-height:1.8;margin-top:4px;">${urText}</div>` : '';
+                    return `<div style="margin-bottom:14px;border-bottom:1px solid #eef2f0;padding-bottom:10px;"><div>${arText} <small style="color:#0b4f32;">(${ayahNo})</small></div>${tr}</div>`;
                 }).join('');
             } catch (e) {
-                box.textContent = 'سورۃ لوڈ کرنے میں مسئلہ پیش آیا۔';
+                console.error('Surah load error:', e);
+                box.innerHTML = `<p style="color:#b91c1c;font-size:16px;">سورۃ لوڈ کرنے میں مسئلہ پیش آیا: ${e.message}</p>`;
             }
         }
 
