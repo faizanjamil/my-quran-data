@@ -265,23 +265,31 @@
             }
         }
 
-        async function initQuran() {
-            try {
-                const res = await fetch('meta/quran-meta.json');
-                quranIndexData = await res.json();
-                const sel = document.getElementById('surahSelect');
-                const list = Array.isArray(quranIndexData) ? quranIndexData : (quranIndexData.surahs || []);
-                list.forEach((s, i) => {
-                    const opt = document.createElement('option');
-                    opt.value = s.number || (i + 1);
-                    opt.textContent = `${s.number || (i + 1)}. ${s.name_urdu || s.name || 'سورۃ'}`;
-                    sel.appendChild(opt);
-                });
-                if (list.length) loadSurah();
-            } catch (e) {
-                console.error('Quran meta load error:', e);
-            }
-        }
+async function initQuran() {
+    try {
+        const res = await fetch('meta/quran-meta.json');
+        quranIndexData = await res.json();
+        const sel = document.getElementById('surahSelect');
+        sel.innerHTML = '';
+
+        const list = Array.isArray(quranIndexData)
+            ? quranIndexData
+            : (Array.isArray(quranIndexData?.surahs?.references)
+                ? quranIndexData.surahs.references
+                : (Array.isArray(quranIndexData?.surahs) ? quranIndexData.surahs : []));
+
+        list.forEach((s, i) => {
+            const opt = document.createElement('option');
+            opt.value = s.number || (i + 1);
+            opt.textContent = `${s.number || (i + 1)}. ${s.name || s.name_urdu || 'سورۃ'}`;
+            sel.appendChild(opt);
+        });
+
+        if (list.length) loadSurah();
+    } catch (e) {
+        console.error('Quran meta load error:', e);
+    }
+}
 
         async function loadSurah() {
             const surahNum = document.getElementById('surahSelect').value;
